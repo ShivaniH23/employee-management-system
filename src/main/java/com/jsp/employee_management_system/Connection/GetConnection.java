@@ -12,26 +12,30 @@ public class GetConnection {
 	private static String PWD;
 
 	static {
-		try (java.io.InputStream input = GetConnection.class.getClassLoader().getResourceAsStream("db.properties")) {
-			java.util.Properties prop = new java.util.Properties();
-			if (input == null) {
-				// Fallback to environment variables or defaults
-				URL = System.getenv("DB_URL") != null ? System.getenv("DB_URL") : "jdbc:postgresql://localhost:5432/employee-management-system-db";
-				USER = System.getenv("DB_USER") != null ? System.getenv("DB_USER") : "postgres";
-				PWD = System.getenv("DB_PASSWORD") != null ? System.getenv("DB_PASSWORD") : "5432";
-			} else {
-				prop.load(input);
-				URL = prop.getProperty("db.url");
-				USER = prop.getProperty("db.user");
-				PWD = prop.getProperty("db.password");
+		// 1. Check environment variables first (injected by Render/containers)
+		URL = System.getenv("DB_URL");
+		USER = System.getenv("DB_USER");
+		PWD = System.getenv("DB_PASSWORD");
+
+		// 2. If environment variables are not set, load from db.properties
+		if (URL == null || USER == null || PWD == null) {
+			try (java.io.InputStream input = GetConnection.class.getClassLoader().getResourceAsStream("db.properties")) {
+				if (input != null) {
+					java.util.Properties prop = new java.util.Properties();
+					prop.load(input);
+					if (URL == null) URL = prop.getProperty("db.url");
+					if (USER == null) USER = prop.getProperty("db.user");
+					if (PWD == null) PWD = prop.getProperty("db.password");
+				}
+			} catch (Exception e) {
+				e.printStackTrace();
 			}
-		} catch (Exception e) {
-			e.printStackTrace();
-			// Fallback defaults
-			URL = "jdbc:postgresql://localhost:5432/employee-management-system-db";
-			USER = "postgres";
-			PWD = "5432";
 		}
+
+		// 3. Fallback defaults if still empty
+		if (URL == null) URL = "jdbc:postgresql://localhost:5432/employee-management-system-db";
+		if (USER == null) USER = "postgres";
+		if (PWD == null) PWD = "5432";
 	}
 
 	public static Connection getConnectionObject() {
