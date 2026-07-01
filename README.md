@@ -52,6 +52,10 @@ Once registered, the user returns to the secure login page and logs in with thei
 Upon successful login, they enter the admin console. The console dynamically displays organizational metrics (Staff Count, Total Payroll, Average Salary) fetched from the database:
 ![5. Admin Console](screenshots/5_admin_console.png)
 
+### 6. Personnel Database Table
+Clicking the "Access Database" button loads the full records list from PostgreSQL, complete with our real-time search engine and record actions (Edit/Delete):
+![6. Database Table](screenshots/6_database_table.png)
+
 ---
 
 ## 🔑 Key Features (Recruitment Highlights)
