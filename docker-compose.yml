@@ -1,0 +1,40 @@
+version: '3.8'
+
+services:
+  # ==========================================
+  # Database Service (PostgreSQL)
+  # ==========================================
+  db:
+    image: postgres:15-alpine
+    container_name: ems-postgres-db
+    environment:
+      POSTGRES_DB: employee-management-system-db
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: password123
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      # Automatically run schema.sql to set up tables and default admin account
+      - ./db/schema.sql:/docker-entrypoint-initdb.d/schema.sql
+    restart: unless-stopped
+
+  # ==========================================
+  # Web Application Service (Tomcat 10.1 + Java Servlet)
+  # ==========================================
+  web:
+    build: .
+    container_name: ems-web-app
+    ports:
+      - "8080:8080"
+    environment:
+      # Inject connection details (overrides db.properties via GetConnection)
+      DB_URL: jdbc:postgresql://db:5432/employee-management-system-db
+      DB_USER: postgres
+      DB_PASSWORD: password123
+    depends_on:
+      - db
+    restart: unless-stopped
+
+volumes:
+  pgdata:

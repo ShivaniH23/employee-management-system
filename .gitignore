@@ -1,0 +1,19 @@
+# Maven Build Artifacts
+/target/
+*.war
+
+# Local Tomcat Server Runtime
+/tomcat-local/
+/tomcat/
+
+# Eclipse IDE Configuration Files
+/.settings/
+/.classpath
+/.project
+/.mvn/
+
+# System and Temp Files
+*.log
+*.tmp
+.DS_Store
+Thumbs.db

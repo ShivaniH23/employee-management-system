@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EMS CORE | Secure Login</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary: #a29bfe; 
+            --bg-dark: #0b0c10;
+            --card-bg: rgba(255, 255, 255, 0.04);
+            --border: rgba(255, 255, 255, 0.1);
+            --input-bg: rgba(255, 255, 255, 0.06);
+        }
+
+        /* 1. Reset & Global Styles */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-dark);
+            color: #e0e0e0;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* 2. Official Header */
+        .header {
+            height: 75px;
+            background: rgba(11, 12, 16, 0.98);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            display: flex;
+            justify-content: center;
+        }
+
+        .nav-container {
+            width: 90%;
+            max-width: 1200px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .brand {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.5rem;
+            color: #fff;
+            text-decoration: none;
+            letter-spacing: 2px;
+        }
+
+        .brand span { color: var(--primary); }
+
+        /* 3. Main Content - Centered Login Card */
+        .main-content {
+            flex: 1;
+            margin-top: 75px; /* Offset for header */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            background: radial-gradient(circle at center, rgba(162, 155, 254, 0.05) 0%, transparent 70%);
+        }
+
+        .login-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid var(--border);
+            border-radius: 24px;
+            padding: 3.5rem 2.5rem;
+            width: 100%;
+            max-width: 420px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+            text-align: center;
+            animation: fadeIn 0.8s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h2 {
+            font-family: 'Orbitron', sans-serif;
+            color: #ffffff;
+            font-size: 1.6rem;
+            margin-bottom: 0.8rem;
+            letter-spacing: 1px;
+        }
+
+        .subtitle {
+            color: #94a3b8;
+            margin-bottom: 2.5rem;
+            font-size: 0.9rem;
+        }
+
+        /* Form Styling */
+        .input-group {
+            text-align: left;
+            margin-bottom: 1.5rem;
+        }
+
+        label {
+            display: block;
+            color: var(--primary);
+            font-size: 0.75rem;
+            margin-bottom: 0.6rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        input[type="email"],
+        input[type="password"] {
+            width: 100%;
+            padding: 14px 16px;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            background: var(--input-bg);
+            color: #fff;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            outline: none;
+        }
+
+        input:focus {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: var(--primary);
+            box-shadow: 0 0 15px rgba(162, 155, 254, 0.2);
+        }
+
+        /* Action Button */
+        .btn-signin {
+            width: 100%;
+            padding: 15px;
+            border: none;
+            border-radius: 12px;
+            background: var(--primary);
+            color: #0b0c10;
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 700;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 1rem;
+            text-transform: uppercase;
+        }
+
+        .btn-signin:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(162, 155, 254, 0.4);
+            filter: brightness(1.1);
+        }
+
+        /* 4. Footer */
+        .footer {
+            background: #07080a;
+            border-top: 1px solid var(--border);
+            padding: 20px 0;
+            text-align: center;
+            width: 100%;
+        }
+
+        .footer p {
+            color: #555;
+            font-size: 0.8rem;
+            letter-spacing: 1px;
+        }
+    </style>
+</head>
+<body>
+
+    <header class="header">
+        <div class="nav-container">
+            <a href="Home.jsp" class="brand">EMS<span>CORE</span></a>
+        </div>
+    </header>
+
+    <main class="main-content">
+        <div class="login-card">
+            <h2>Welcome Back</h2>
+            <p class="subtitle">Secure Authentication Required</p>
+
+            <form action="validation" method="post">
+                <div class="input-group">
+                    <label>Corporate Email</label>
+                    <input type="email" name="empEmail" placeholder="name@company.com" required/>
+                </div>
+
+                <div class="input-group">
+                    <label>System Password</label>
+                    <input type="password" name="empPassword" placeholder="••••••••" required/>
+                </div>
+
+                <button type="submit" class="btn-signin">Authorize Access</button>
+            </form>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <p>&copy; 2026 EMS CORE | Secured Administrative Terminal | All Rights Reserved</p>
+    </footer>
+
+</body>
+</html>
