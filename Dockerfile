@@ -17,7 +17,7 @@ RUN mvn clean package -DskipTests
 # ==========================================
 # Stage 2: Deploy WAR package to Tomcat Container
 # ==========================================
-FROM tomcat:10.1-jre17-temurin-alpine
+FROM tomcat:10.1-jre17-temurin
 
 # Set clean default webapps directory
 RUN rm -rf /usr/local/tomcat/webapps/*
